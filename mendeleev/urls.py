@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from mendeleev1.views import s,i
+from mendeleev1.views import s,i,information
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',s,name='home'),
+    path('elementinformation/',information,name='information'),
     path('information/<str:symbol>', i, name='i'),
 ]

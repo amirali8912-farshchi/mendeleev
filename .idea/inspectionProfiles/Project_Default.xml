@@ -1,0 +1,22 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="arabic-reshaper" />
+          <option value="asgiref" />
+          <option value="Django" />
+          <option value="gunicorn" />
+          <option value="packaging" />
+          <option value="pillow" />
+          <option value="python-bidi" />
+          <option value="reportlab" />
+          <option value="sqlparse" />
+          <option value="typing_extensions" />
+          <option value="tzdata" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

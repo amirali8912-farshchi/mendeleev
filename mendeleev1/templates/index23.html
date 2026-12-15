@@ -1,93 +1,185 @@
-{%load static%}
-
 <!doctype html>
 <html lang="fa">
 
 <head>
   <meta charset="utf-8">
   <title>{{e.symbol}}</title>
-  <link rel="preconnect" href="//fdn.fontcdn.ir">
-  <link rel="preconnect" href="//v1.fontapi.ir">
-  <link href="https://v1.fontapi.ir/css/Estedad" rel="stylesheet">
+  <link rel="stylesheet" href="/mendeleev1/static/Vazirmatn-Medium.ttf" />
+  <link rel="stylesheet" href="{% static 'Vazirmatn-Medium.ttf' %}" />
   <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="/mendeleev1/static/style.css">
 </head>
 
-<body>
-  <main>
-    <header>
-      <h1>{{e.symbol}}</h1>
-      <!-- <a href="{%url 'home'%}" style="text-decoration: none;">⬅ بازگشت به جدول</a> -->
-    </header>
-    <section class="infor">
-      <section class="sec">
-        <h2>اطلاعات پایه</h2>
-        {%if e.atomic_number != '-'%}
-        <p><b>عدد اتمی:</b> {{e.atomic_number}}</p>
-        {% endif%}
-        {%if e.atomic_mass != '-'%}
-        <p><b>جرم اتمی:</b> {{e.atomic_mass}}</p>
-        {% endif%}
-        {%if e.category != '-'%}
-        <p><b>دسته:</b> {{e.category}}</p>
-        {% endif%}
-        {%if e.ntm != '-'%}
-        <p><b>حالت:</b> {{e.ntm}}</p>
-        {% endif%}
-      </section>
 
-      {%if e.isotopes != '-'%}
-      <section class="sec">
-        <h2>ایزوتوپ‌ها</h2>
-        <ul>
+<div class="widget showable" id="widget" style="position: absolute; top: 704.768px; left: 756.696px;">
+  <div class="row">
+    <div class="widgetchild" id="closeButtom"><i class="bi-x"></i></div>
+    <h2 id="Name">Roentgenium</h2>
+    <h2> مشخصات عنصر </h2>
+  </div>
+  <div class="row ">
+    <div class="element">
+      <div class="top"><span class="number" id="Atomic_number">111</span></div>
+      <div class="symbol" id="Symbol">Rg</div><!-- <div class="name">Hydrogen</div> --><span class="amu"
+        id="Mass">282</span>
+    </div>
+    <div class="column">
+      <h1 id="Name">Roentgenium</h1>
+      <div class="row">
+        <p id="line"> 1</p>
+        <p>دوره </p>
+      </div>
+      <div class="row">
+        <p id="group"> 1 </p>
+        <p>گروه</p>
+      </div>
+    </div>
+    <div class="row widgetparent">
+      <div class="widgetchild">
+        <div class="column">
+          <p>عدداتمی</p>
+          <h2 id="Atomic_number">111</h2>
+        </div>
+      </div>
+      <div class="widgetchild">
+        <div class="column">
+          <p>جرم اتمی میانگین</p>
+          <h2 id="Mass">282</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row widgetparent">
+    <div class="column wide">
+      <h2>آرایش الکترون نقطه ای (ساختار لوویس)</h2>
+      <div class="row widgetchild        undefined  undefined  undefined " id="loees">
+        <div class="loees"><!-- Capacity Electron =======>>>>>> CE <<<<<====== -->
+          <div class="column lc">
+            <div class="point" id="CE1" style="display:block;"></div>
+            <div class="point" id="CE5"></div>
+          </div>
+          <div class="column">
+            <div class="row">
+              <div class="point" id="CE2" style="display:block;"></div>
+              <div class="point" id="CE6"></div>
+            </div>
+            <h1 id="Symbol">Rg</h1>
+            <div class="row">
+              <div class="point" id="CE4" style="display:block;"></div>
+              <div class="point" id="CE8"></div>
+            </div>
+          </div>
+          <div class="column lc">
+            <div class="point" id="CE3" style="display:block;"></div>
+            <div class="point" id="CE7"></div>
+          </div>
+        </div>
+      </div>
+      <p>نمایش الکترون های ظرفیت به صورت نقطه در اطراف نماد عنصر</p>
+    </div>
+    <div class="column sherodinger wide">
+      <h2>آرایش اتمی شرودینگر</h2>
+      <div class="row widgetchild" id="Sherodinger">
+        <div class="elementrow">
+          <h2>1</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>2</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>2</h2>
+          <h2>P</h2>
+          <h3>6</h3>
+        </div>
+        <div class="elementrow">
+          <h2>3</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>3</h2>
+          <h2>P</h2>
+          <h3>6</h3>
+        </div>
+        <div class="elementrow">
+          <h2>4</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>3</h2>
+          <h2>D</h2>
+          <h3>10</h3>
+        </div>
+        <div class="elementrow">
+          <h2>4</h2>
+          <h2>P</h2>
+          <h3>6</h3>
+        </div>
+        <div class="elementrow">
+          <h2>5</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>4</h2>
+          <h2>D</h2>
+          <h3>10</h3>
+        </div>
+        <div class="elementrow">
+          <h2>5</h2>
+          <h2>P</h2>
+          <h3>6</h3>
+        </div>
+        <div class="elementrow">
+          <h2>6</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>4</h2>
+          <h2>F</h2>
+          <h3>14</h3>
+        </div>
+        <div class="elementrow">
+          <h2>5</h2>
+          <h2>D</h2>
+          <h3>10</h3>
+        </div>
+        <div class="elementrow">
+          <h2>6</h2>
+          <h2>P</h2>
+          <h3>6</h3>
+        </div>
+        <div class="elementrow">
+          <h2>7</h2>
+          <h2>S</h2>
+          <h3>2</h3>
+        </div>
+        <div class="elementrow">
+          <h2>5</h2>
+          <h2>F</h2>
+          <h3>14</h3>
+        </div>
+        <div class="elementrow">
+          <h2>6</h2>
+          <h2>D</h2>
+          <h3>9</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="column widgetparent">
+    <h2>ایزوتوپ های عنصر</h2>
+    <div class="row" id="isotops"></div>
+  </div>
 
-          <li>{{e.isotopes}}</li>
-        </ul>
-      </section>
-      {% endif%}
-      {%if e.ionic_compounds != '-'%}
-      <section class="sec">
-        <h2>ترکیبات یونی</h2>
-        {{e.ionic_compounds}}
-      </section>
-      {% endif%}
-      {%if e.Applications != '-'%}
-      <section class="sec">
-        <h2>کاربردها</h2>
-        <p>{{e.Applications}}</p>
-      </section>
-      {% endif%}
-      {%if e.History != '-'%}
-      <section class="sec">
-        <h2>تاریخچه</h2>
-        <p>{{e.History}}</p>
-      </section>
-      {% endif%}
-      {%if e.discoverer != '-'%}
-      <section class="sec">
-        <h2>کاشف</h2>
-        <p>{{e.discoverer}}</p>
-      </section>
-      {% endif%}
-      {%if e.tod != '-'%}
-      <section class="sec">
-        <h2>زمان کشف</h2>
-        <p>{{e.tod}}</p>
-      </section>
-      {% endif%}
-      {%if e.Safety != '-'%}
-      <section class="sec">
-        <h2>ایمنی</h2>
-        <p>{{e.Safety}}</p>
-      </section>
-      {% endif%}
-      {%if e.interesting_facts != '-'%}
-      <section class="sec">
-        <h2>فکت جالب</h2>
-        <p>{{e.interesting_facts}}</p>
-      </section>
-      {% endif%}
-    </section>
-  </main>
-</body>
+  <script src="{% static 'script.js'%}"></script>
+  <script src="/mendeleev1/static/script.js"></script>
+</div>
 
 </html>
