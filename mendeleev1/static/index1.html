@@ -1,0 +1,353 @@
+{%load static%}
+
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <title>جدول تناوبی عنصر ها</title>
+    <link rel="stylesheet" href="{% static 'style.css'%}">
+    <link rel="stylesheet" href="/mendeleev1/static/style.css">
+
+    <link rel="preconnect" href="//fdn.fontcdn.ir">
+    <link rel="preconnect" href="//v1.fontapi.ir">
+    <link href="https://v1.fontapi.ir/css/Estedad" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+
+
+        <input type="hidden" id="sending_elements" value='{{  sending_elements|json_script:"sending_elements"  }}'>
+        <!-- <input type="hidden" id="sending_elements" value='{"1": {"Symbol": "H", "Name": "Hydrogen", "Mass": "1.01", "Category": "S"}, "2": {"Symbol": "He", "Name": "Helium", "Mass": "4.00", "Category": "S"}, "3": {"Symbol": "Li", "Name": "Lithium", "Mass": "6.94", "Category": "S"}, "4": {"Symbol": "Be", "Name": "Beryllium", "Mass": "9.01", "Category": "S"}, "5": {"Symbol": "B", "Name": "Boron", "Mass": "10.81", "Category": "P"}, "6": {"Symbol": "C", "Name": "Carbon", "Mass": "12.01", "Category": "P"}, "7": {"Symbol": "N", "Name": "Nitrogen", "Mass": "14.01", "Category": "P"}, "8": {"Symbol": "O", "Name": "Oxygen", "Mass": "16.00", "Category": "P"}, "9": {"Symbol": "F", "Name": "Fluorine", "Mass": "19.00", "Category": "P"}, "10": {"Symbol": "Ne", "Name": "Neon", "Mass": "20.18", "Category": "P"}, "11": {"Symbol": "Na", "Name": "Sodium", "Mass": "22.99", "Category": "S"}, "12": {"Symbol": "Mg", "Name": "Magnesium", "Mass": "24.30", "Category": "S"}, "13": {"Symbol": "Al", "Name": "Aluminium", "Mass": "26.98", "Category": "P"}, "14": {"Symbol": "Si", "Name": "Silicon", "Mass": "28.08", "Category": "P"}, "15": {"Symbol": "P", "Name": "Phosphorus", "Mass": "30.97", "Category": "P"}, "16": {"Symbol": "S", "Name": "Sulfur", "Mass": "32.06", "Category": "P"}, "17": {"Symbol": "Cl", "Name": "Chlorine", "Mass": "35.45", "Category": "P"}, "18": {"Symbol": "Ar", "Name": "Argon", "Mass": "39.95", "Category": "P"}, "19": {"Symbol": "K", "Name": "Potassium", "Mass": "39.10", "Category": "S"}, "20": {"Symbol": "Ca", "Name": "Calcium", "Mass": "40.08", "Category": "S"}, "21": {"Symbol": "Sc", "Name": "Scandium", "Mass": "44.96", "Category": "D"}, "22": {"Symbol": "Ti", "Name": "Titanium", "Mass": "47.87", "Category": "D"}, "23": {"Symbol": "V", "Name": "Vanadium", "Mass": "50.94", "Category": "D"}, "24": {"Symbol": "Cr", "Name": "Chromium", "Mass": "52.00", "Category": "D"}, "25": {"Symbol": "Mn", "Name": "Manganese", "Mass": "54.94", "Category": "D"}, "26": {"Symbol": "Fe", "Name": "Iron", "Mass": "55.85", "Category": "D"}, "27": {"Symbol": "Co", "Name": "Cobalt", "Mass": "58.93", "Category": "D"}, "28": {"Symbol": "Ni", "Name": "Nickel", "Mass": "58.69", "Category": "D"}, "29": {"Symbol": "Cu", "Name": "Copper", "Mass": "63.55", "Category": "D"}, "30": {"Symbol": "Zn", "Name": "Zinc", "Mass": "65.38", "Category": "D"}, "31": {"Symbol": "Ga", "Name": "Gallium", "Mass": "69.72", "Category": "P"}, "32": {"Symbol": "Ge", "Name": "Germanium", "Mass": "72.63", "Category": "P"}, "33": {"Symbol": "As", "Name": "Arsenic", "Mass": "74.92", "Category": "P"}, "34": {"Symbol": "Se", "Name": "Selenium", "Mass": "78.97", "Category": "P"}, "35": {"Symbol": "Br", "Name": "Bromine", "Mass": "79.90", "Category": "P"}, "36": {"Symbol": "Kr", "Name": "Krypton", "Mass": "83.80", "Category": "P"}, "37": {"Symbol": "Rb", "Name": "Rubidium", "Mass": "85.47", "Category": "S"}, "38": {"Symbol": "Sr", "Name": "Strontium", "Mass": "87.62", "Category": "S"}, "39": {"Symbol": "Y", "Name": "Yttrium", "Mass": "88.91", "Category": "D"}, "40": {"Symbol": "Zr", "Name": "Zirconium", "Mass": "91.22", "Category": "D"}, "41": {"Symbol": "Nb", "Name": "Niobium", "Mass": "92.91", "Category": "D"}, "42": {"Symbol": "Mo", "Name": "Molybdenum", "Mass": "95.95", "Category": "D"}, "43": {"Symbol": "Tc", "Name": "Technetium", "Mass": "98.00", "Category": "D"}, "44": {"Symbol": "Ru", "Name": "Ruthenium", "Mass": "101.07", "Category": "D"}, "45": {"Symbol": "Rh", "Name": "Rhodium", "Mass": "102.91", "Category": "D"}, "46": {"Symbol": "Pd", "Name": "Palladium", "Mass": "106.42", "Category": "D"}, "47": {"Symbol": "Ag", "Name": "Silver", "Mass": "107.87", "Category": "D"}, "48": {"Symbol": "Cd", "Name": "Cadmium", "Mass": "112.41", "Category": "D"}, "49": {"Symbol": "In", "Name": "Indium", "Mass": "114.82", "Category": "P"}, "50": {"Symbol": "Sn", "Name": "Tin", "Mass": "118.71", "Category": "P"}, "51": {"Symbol": "Sb", "Name": "Antimony", "Mass": "121.76", "Category": "P"}, "52": {"Symbol": "Te", "Name": "Tellurium", "Mass": "127.60", "Category": "P"}, "53": {"Symbol": "I", "Name": "Iodine", "Mass": "126.90", "Category": "P"}, "54": {"Symbol": "Xe", "Name": "Xenon", "Mass": "131.29", "Category": "P"}, "55": {"Symbol": "Cs", "Name": "Caesium", "Mass": "132.91", "Category": "S"}, "56": {"Symbol": "Ba", "Name": "Barium", "Mass": "137.33", "Category": "S"}, "57": {"Symbol": "La", "Name": "Lanthanum", "Mass": "138.91", "Category": "F"}, "58": {"Symbol": "Ce", "Name": "Cerium", "Mass": "140.12", "Category": "F"}, "59": {"Symbol": "Pr", "Name": "Praseodymium", "Mass": "140.91", "Category": "F"}, "60": {"Symbol": "Nd", "Name": "Neodymium", "Mass": "144.24", "Category": "F"}, "61": {"Symbol": "Pm", "Name": "Promethium", "Mass": "145.00", "Category": "F"}, "62": {"Symbol": "Sm", "Name": "Samarium", "Mass": "150.36", "Category": "F"}, "63": {"Symbol": "Eu", "Name": "Europium", "Mass": "151.96", "Category": "F"}, "64": {"Symbol": "Gd", "Name": "Gadolinium", "Mass": "157.25", "Category": "F"}, "65": {"Symbol": "Tb", "Name": "Terbium", "Mass": "158.93", "Category": "F"}, "66": {"Symbol": "Dy", "Name": "Dysprosium", "Mass": "162.50", "Category": "F"}, "67": {"Symbol": "Ho", "Name": "Holmium", "Mass": "164.93", "Category": "F"}, "68": {"Symbol": "Er", "Name": "Erbium", "Mass": "167.26", "Category": "F"}, "69": {"Symbol": "Tm", "Name": "Thulium", "Mass": "168.93", "Category": "F"}, "70": {"Symbol": "Yb", "Name": "Ytterbium", "Mass": "173.05", "Category": "F"}, "71": {"Symbol": "Lu", "Name": "Lutetium", "Mass": "174.97", "Category": "D"}, "72": {"Symbol": "Hf", "Name": "Hafnium", "Mass": "178.49", "Category": "D"}, "73": {"Symbol": "Ta", "Name": "Tantalum", "Mass": "180.95", "Category": "D"}, "74": {"Symbol": "W", "Name": "Tungsten", "Mass": "183.84", "Category": "D"}, "75": {"Symbol": "Re", "Name": "Rhenium", "Mass": "186.21", "Category": "D"}, "76": {"Symbol": "Os", "Name": "Osmium", "Mass": "190.23", "Category": "D"}, "77": {"Symbol": "Ir", "Name": "Iridium", "Mass": "192.22", "Category": "D"}, "78": {"Symbol": "Pt", "Name": "Platinum", "Mass": "195.08", "Category": "D"}, "79": {"Symbol": "Au", "Name": "Gold", "Mass": "196.97", "Category": "D"}, "80": {"Symbol": "Hg", "Name": "Mercury", "Mass": "200.59", "Category": "D"}, "81": {"Symbol": "Tl", "Name": "Thallium", "Mass": "204.38", "Category": "P"}, "82": {"Symbol": "Pb", "Name": "Lead", "Mass": "207.20", "Category": "P"}, "83": {"Symbol": "Bi", "Name": "Bismuth", "Mass": "208.98", "Category": "P"}, "84": {"Symbol": "Po", "Name": "Polonium", "Mass": "209.00", "Category": "P"}, "85": {"Symbol": "At", "Name": "Astatine", "Mass": "210.00", "Category": "P"}, "86": {"Symbol": "Rn", "Name": "Radon", "Mass": "222.00", "Category": "P"}, "87": {"Symbol": "Fr", "Name": "Francium", "Mass": "223.00", "Category": "S"}, "88": {"Symbol": "Ra", "Name": "Radium", "Mass": "226.00", "Category": "S"}, "89": {"Symbol": "Ac", "Name": "Actinium", "Mass": "227.00", "Category": "F"}, "90": {"Symbol": "Th", "Name": "Thorium", "Mass": "232.04", "Category": "F"}, "91": {"Symbol": "Pa", "Name": "Protactinium", "Mass": "231.04", "Category": "F"}, "92": {"Symbol": "U", "Name": "Uranium", "Mass": "238.03", "Category": "F"}, "93": {"Symbol": "Np", "Name": "Neptunium", "Mass": "237.00", "Category": "F"}, "94": {"Symbol": "Pu", "Name": "Plutonium", "Mass": "244.00", "Category": "F"}, "95": {"Symbol": "Am", "Name": "Americium", "Mass": "243.00", "Category": "F"}, "96": {"Symbol": "Cm", "Name": "Curium", "Mass": "247.00", "Category": "F"}, "97": {"Symbol": "Bk", "Name": "Berkelium", "Mass": "247.00", "Category": "F"}, "98": {"Symbol": "Cf", "Name": "Californium", "Mass": "251.00", "Category": "F"}, "99": {"Symbol": "Es", "Name": "Einsteinium", "Mass": "252.00", "Category": "F"}, "100": {"Symbol": "Fm", "Name": "Fermium", "Mass": "257.00", "Category": "F"}, "101": {"Symbol": "Md", "Name": "Mendelevium", "Mass": "258.00", "Category": "F"}, "102": {"Symbol": "No", "Name": "Nobelium", "Mass": "259.00", "Category": "F"}, "103": {"Symbol": "Lr", "Name": "Lawrencium", "Mass": "262.00", "Category": "D"}, "104": {"Symbol": "Rf", "Name": "Rutherfordium", "Mass": "267.00", "Category": "D"}, "105": {"Symbol": "Db", "Name": "Dubnium", "Mass": "270.00", "Category": "D"}, "106": {"Symbol": "Sg", "Name": "Seaborgium", "Mass": "271.00", "Category": "D"}, "107": {"Symbol": "Bh", "Name": "Bohrium", "Mass": "270.00", "Category": "D"}, "108": {"Symbol": "Hs", "Name": "Hassium", "Mass": "277.00", "Category": "D"}, "109": {"Symbol": "Mt", "Name": "Meitnerium", "Mass": "278.00", "Category": "D"}, "110": {"Symbol": "Ds", "Name": "Darmstadtium", "Mass": "281.00", "Category": "D"}, "111": {"Symbol": "Rg", "Name": "Roentgenium", "Mass": "282.00", "Category": "D"}, "112": {"Symbol": "Cn", "Name": "Copernicium", "Mass": "285.00", "Category": "D"}, "113": {"Symbol": "Nh", "Name": "Nihonium", "Mass": "286.00", "Category": "P"}, "114": {"Symbol": "Fl", "Name": "Flerovium", "Mass": "289.00", "Category": "P"}, "115": {"Symbol": "Mc", "Name": "Moscovium", "Mass": "290.00", "Category": "P"}, "116": {"Symbol": "Lv", "Name": "Livermorium", "Mass": "293.00", "Category": "P"}, "117": {"Symbol": "Ts", "Name": "Tennessine", "Mass": "294.00", "Category": "P"}, "118": {"Symbol": "Og", "Name": "Oganesson", "Mass": "294.00", "Category": "P"}}'> -->
+        <h1>جدول تناوبی عنصر ها</h1>
+        <div class="el">
+            <div class="elements">
+                <div class="row">
+                    <button class="element" id="1"></a>
+
+                        <!--<button"><span>output</span></a>-->
+                        <button class="element" id="2">></a>
+                </div>
+                <div class="row">
+                    <div class="row">
+                        <button class="element" id="3"></a>
+                            <button class="element" id="4"></a>
+
+                    </div>
+                    <div style="width: fit-content !important;" class="row">
+                        <button class="element" id="5"></a>
+                            <button class="element" id="6"></a>
+                                <button class="element" id="7"></a>
+                                    <button class="element" id="8"></a>
+                                        <button class="element" id="9"></a>
+                                            <button class="element" id="10"></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="row">
+
+                        <button class="element" id="11"></a>
+                            <button class="element" id="12"></a>
+                    </div>
+                    <div style="width: fit-content !important;" class="row">
+                        <button class="element" id="13"></a>
+                            <button class="element" id="14"></a>
+                                <button class="element" id="15"></a>
+                                    <button class="element" id="16"></a>
+                                        <button class="element" id="17"></a>
+                                            <button class="element" id="18"></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <button class="element" id="19"></a>
+                        <button class="element" id="20"></a>
+                            <button class="element" id="21"></a>
+                                <button class="element" id="22"></a>
+                                    <button class="element" id="23"></a>
+                                        <button class="element" id="24"></a>
+                                            <button class="element" id="25"></a>
+                                                <button class="element" id="26"></a>
+                                                    <button class="element" id="27"></a>
+                                                        <button class="element" id="28"></a>
+                                                            <button class="element" id="29"></a>
+                                                                <button class="element" id="30"></a>
+
+                                                                    <button class="element" id="31"></a>
+                                                                        <button class="element" id="32"></a>
+                                                                            <button class="element" id="33"></a>
+                                                                                <button class="element" id="34"></a>
+                                                                                    <button class="element" id="35"></a>
+                                                                                        <button class="element"
+                                                                                            id="36"></a>
+                </div>
+                <div class="row">
+                    <button class="element" id="37"></a>
+                        <button class="element" id="38"></a>
+                            <button class="element" id="39"></a>
+                                <button class="element" id="40"></a>
+                                    <button class="element" id="41"></a>
+                                        <button class="element" id="42"></a>
+                                            <button class="element" id="43"></a>
+                                                <button class="element" id="44"></a>
+                                                    <button class="element" id="45"></a>
+                                                        <button class="element" id="46"></a>
+                                                            <button class="element" id="47"></a>
+                                                                <button class="element" id="48"></a>
+
+                                                                    <button class="element" id="49"></a>
+                                                                        <button class="element" id="50"></a>
+                                                                            <button class="element" id="51"></a>
+                                                                                <button class="element" id="52"></a>
+                                                                                    <button class="element" id="53"></a>
+                                                                                        <button class="element"
+                                                                                            id="54"></a>
+                </div>
+                <div class="row">
+                    <button class="element" id="55"></a>
+                        <button class="element" id="56"></a>
+                            <button class="element" id="71"></a>
+                                <button class="element" id="72"></a>
+                                    <button class="element" id="73"></a>
+                                        <button class="element" id="74"></a>
+                                            <button class="element" id="75"></a>
+                                                <button class="element" id="76"></a>
+                                                    <button class="element" id="77"></a>
+                                                        <button class="element" id="78"></a>
+                                                            <button class="element" id="79"></a>
+                                                                <button class="element" id="80"></a>
+                                                                    <button class="element" id="81"></a>
+                                                                        <button class="element" id="82"></a>
+                                                                            <button class="element" id="83"></a>
+                                                                                <button class="element" id="84"></a>
+                                                                                    <button class="element" id="85"></a>
+                                                                                        <button class="element"
+                                                                                            id="86"></a>
+                </div>
+                <div class="row">
+                    <button class="element" id="87"></a>
+                        <button class="element" id="88"></a>
+                            <button class="element" id="103"></a>
+                                <button class="element" id="104"></a>
+                                    <button class="element" id="105"></a>
+                                        <button class="element" id="106"></a>
+                                            <button class="element" id="107"></a>
+                                                <button class="element" id="108"></a>
+                                                    <button class="element" id="109"></a>
+                                                        <button class="element" id="110"></a>
+                                                            <button class="element" id="111"></a>
+                                                                <button class="element" id="112"></a>
+
+                                                                    <button class="element" id="113"></a>
+                                                                        <button class="element" id="114"></a>
+                                                                            <button class="element" id="115"></a>
+                                                                                <button class="element" id="116"></a>
+                                                                                    <button class="element"
+                                                                                        id="117"></a>
+                                                                                        <button class="element"
+                                                                                            id="118"></a>
+                </div>
+
+
+
+                <div class="row">
+                    <!-- <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div>
+                    <div class="element empty-element1"></div> -->
+                </div>
+
+
+
+                <div class="row">
+
+
+                    <!-- 
+                    <div class="element empty-element"></div>
+                    <div class="element empty-element"></div>
+                    <div class="element empty-element"></div> -->
+
+                    <button class="element" id="57"></a>
+                        <button class="element" id="58"></a>
+                            <button class="element" id="59"></a>
+                                <button class="element" id="60"></a>
+                                    <button class="element" id="61"></a>
+                                        <button class="element" id="62"></a>
+                                            <button class="element" id="63"></a>
+                                                <button class="element" id="64"></a>
+                                                    <button class="element" id="65"></a>
+                                                        <button class="element" id="66"></a>
+                                                            <button class="element" id="67"></a>
+                                                                <button class="element" id="68"></a>
+                                                                    <button class="element" id="69"></a>
+                                                                        <button class="element" id="70"></a>
+                                                                            <!-- <div class="element empty-element"></div> -->
+                </div>
+
+                <div class="row">
+
+
+
+                    <!-- <div class="element empty-element"></div>
+                    <div class="element empty-element"></div>
+                    <div class="element empty-element"></div> -->
+
+                    <button class="element" id="89"></a>
+                        <button class="element" id="90"></a>
+                            <button class="element" id="91"></a>
+                                <button class="element" id="92"></a>
+                                    <button class="element" id="93"></a>
+                                        <button class="element" id="94"></a>
+                                            <button class="element" id="95"></a>
+                                                <button class="element" id="96"></a>
+                                                    <button class="element" id="97"></a>
+                                                        <button class="element" id="98"></a>
+                                                            <button class="element" id="99"></a>
+                                                                <button class="element" id="100"></a>
+                                                                    <button class="element" id="101"></a>
+                                                                        <button class="element" id="102"></a>
+
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+
+
+
+    </main>
+    <div class="widget" id="widget">
+        <div class="row">
+            <div class="widgetchild" id="closeButtom"><i class="bi-x"></i></div>
+            <h2 id="Name">Hydrogen</h2>
+            <h2> مشخصات عنصر </h2>
+        </div>
+        <div class="row ">
+            <div class="element">
+                <div class="top"><span class="number" id="Atomic_number">1</span></div>
+                <div class="symbol" id="Symbol">H</div><!-- <div class="name">Hydrogen</div> --><span class="amu"
+                    id="Mass">1.00</span>
+            </div>
+            <div class="column">
+                <h1 id="Name">Hydrogen.</h1>
+                <div class="row">
+                    <p id="line"> 1</p>
+                    <p>دوره </p>
+                </div>
+                <div class="row">
+                    <p id="group"> 1 </p>
+                    <p>گروه</p>
+                </div>
+            </div>
+            <div class="row widgetparent">
+                <div class="widgetchild">
+                    <div class="column">
+                        <p>عدداتمی</p>
+                        <h2 id="Atomic_number">1</h2>
+                    </div>
+                </div>
+                <div class="widgetchild">
+                    <div class="column">
+                        <p>جرم اتمی میانگین</p>
+                        <h2 id="Mass">1</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row widgetparent">
+            <div class="column wide">
+                <h2>آرایش الکترون نقطه ای (ساختار لوویس)</h2>
+                <div class="row widgetchild " id="loees">
+                    <div class="loees"><!-- Capacity Electron =======>>>>>> CE <<<<<====== -->
+                        <div class="column lc">
+                            <div class="point" id="CE1"></div>
+                            <div class="point" id="CE5"></div>
+                        </div>
+                        <div class="column">
+                            <div class="row">
+                                <div class="point" id="CE2"></div>
+                                <div class="point" id="CE6"></div>
+                            </div>
+                            <h1 id="Symbol">H</h1>
+                            <div class="row">
+                                <div class="point" id="CE4"></div>
+                                <div class="point" id="CE8"></div>
+                            </div>
+                        </div>
+                        <div class="column lc">
+                            <div class="point" id="CE3"></div>
+                            <div class="point" id="CE7"></div>
+                        </div>
+                    </div>
+                </div>
+                <p>نمایش الکترون های ظرفیت به صورت نقطه در اطراف نماد عنصر</p>
+            </div>
+            <div class="column sherodinger wide">
+                <h2>آرایش اتمی شرودینگر</h2>
+                <div class="row widgetchild" id="Sherodinger">
+                    <div class="elementrow">
+                        <h2>1</h2>
+                        <h2>s</h2>
+                        <h3>1</h3>
+                    </div>
+                    <div class="elementrow">
+                        <h2>1</h2>
+                        <h2>s</h2>
+                        <h3>2</h3>
+                    </div>
+                    <div class="elementrow">
+                        <h2>1</h2>
+                        <h2>s</h2>
+                        <h3>1</h3>
+                    </div>
+                    <div class="elementrow">
+                        <h2>1</h2>
+                        <h2>s</h2>
+                        <h3>1</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="column widgetparent">
+            <h2>ایزوتوپ های عنصر</h2>
+            <div class="row" id="isotops">
+                <div class="column widgetchild">
+                    <div class="elementrow">
+                        <h3>1</h3>
+                        <h1>H</h1>
+                    </div>
+                    <h2>هیدروژن</h2>
+                    <p>پایدار</p>
+                </div>
+                <div class="column widgetchild">
+                    <div class="elementrow">
+                        <h3>1</h3>
+                        <h1>H</h1>
+                    </div>
+                    <h2>هیدروژن</h2>
+                    <p>پایدار</p>
+                </div>
+                <div class="column widgetchild">
+                    <div class="elementrow">
+                        <h3>1</h3>
+                        <h1>H</h1>
+                    </div>
+                    <h2>هیدروژن</h2>
+                    <p>پایدار</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'script.js'%}"></script>
+    <script src="/mendeleev1/static/script.js"></script>
+</body>
+
+</html>
